@@ -1,12 +1,12 @@
 ---
 name: knowledge-management
 description: Organize and classify OpenClaw knowledge entries into local folders by content type (Research, Decision, Insight, Lesson, Pattern, Project, Reference, Tutorial).
-homepage: https://github.com/your-repo/knowledge-management-skill
+homepage: https://github.com/ClaireAICodes/openclaw-skill-knowledge-management
 metadata:
   {
     "openclaw": {
       "emoji": "📚",
-      "tools": ["sync", "classify", "list_types", "summarize", "cleanup"]
+      "bins": ["km"]
     }
   }
 ---
