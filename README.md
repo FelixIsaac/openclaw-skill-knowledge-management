@@ -104,6 +104,21 @@ km list_types
     ... (other index files)
 ```
 
+### Workflow Diagram
+
+```mermaid
+flowchart LR
+    A[MEMORY.md<br/>Daily memory/*.md] --> B[EntryClassifier<br/>Parse & Classify]
+    B --> C{Check State<br/>local-sync-state.json}
+    C -->|Already synced| D[Skip]
+    C -->|New entry| E[Write .md file<br/>timestamp_title_hash.md]
+    E --> F[Update State<br/>content_hash → filepath]
+    F --> G[Index Generation<br/>*_Index.md]
+    G --> H[Organized Knowledge Base]
+```
+
+The diagram shows the complete sync pipeline from source memory files to the final organized folder structure with indexes.
+
 ### File Naming
 
 Each entry gets a timestamp prefix with a content hash suffix:
