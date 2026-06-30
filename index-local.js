@@ -581,7 +581,7 @@ content_hash: "${content_hash}"
             if (impactMatch) entryData.impact = impactMatch[1];
             if (tagsMatch) {
               try {
-                const tagsArray = eval(`[${tagsMatch[1]}]`); // Safe since we control the format
+                const tagsArray = JSON.parse(`[${tagsMatch[1]}]`);
                 entryData.tags = tagsArray.join(', ');
               } catch (e) {
                 entryData.tags = tagsMatch[1];
